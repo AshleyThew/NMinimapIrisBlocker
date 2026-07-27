@@ -54,9 +54,9 @@ public class ProtocolLibPacketHandler implements PacketHandler {
     private static PacketAdapter adapter;
 
     @Override
-    public void openAnvil(Player player, Component translation) {
+    public void openAnvil(Player player, String translationKey) {
         ProtocolManager manager = ProtocolLibrary.getProtocolManager();
-        ItemStack item = createProbeItem(translation);
+        ItemStack item = createProbeItem(Component.translatable(translationKey));
 
         PacketContainer openWindow = manager.createPacket(PacketType.Play.Server.OPEN_WINDOW);
         openWindow.getIntegers().write(0, WINDOW_ID);

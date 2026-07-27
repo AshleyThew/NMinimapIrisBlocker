@@ -1,11 +1,15 @@
 package su.nezushin.nminimapirisblocker.util.config;
 
 import com.google.common.collect.Lists;
-import net.kyori.adventure.platform.bukkit.BukkitAudiences;
+import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.MiniMessage;
+import net.kyori.adventure.text.serializer.gson.GsonComponentSerializer;
+import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
+import net.md_5.bungee.chat.ComponentSerializer;
 import org.bukkit.command.CommandSender;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
+import org.bukkit.entity.Player;
 import su.nezushin.nminimapirisblocker.NMinimapIrisBlocker;
 import su.nezushin.nminimapirisblocker.util.config.updater.ConfigUpdater;
 
@@ -18,22 +22,26 @@ public enum Message {
 
     delete_mods_to_access_the_command, list_players_header, list_players_entry, player_not_found, probe_result_header, probe_resolved_translations, probe_resolved_translations_entry, probe_start, reload_start, reload_complete, reload_failed,
     have_restricted, timeout, success, help, insufficient_permissions;
-
-    private static BukkitAudiences adventure;
-
-    public static BukkitAudiences getAdventure() {
-        if (adventure == null) {
-            adventure = BukkitAudiences.create(NMinimapIrisBlocker.getInstance());
-        }
-        return adventure;
-    }
-
     private List<String> message;
 
 
-    public static void load() {
-        getAdventure();
+    private static boolean isPaper;
 
+
+    public static boolean isPaper() {
+        return isPaper;
+    }
+
+    static {
+        try {
+            Class.forName("com.destroystokyo.paper.utils.PaperPluginLogger");
+            isPaper = true;
+        } catch (Exception ex) {
+            isPaper = false;
+        }
+    }
+
+    public static void load() {
         var file = getLangFile(Config.langName);
 
         if (file == null) {
@@ -94,6 +102,19 @@ public enum Message {
         return String.join("\n", message);
     }
 
+    private static void sendComponent(CommandSender sender, Component component) {
+        if (isPaper()) {
+            sender.sendMessage(component);
+            return;
+        }
+
+        if (sender instanceof Player player) {
+            player.spigot().sendMessage(ComponentSerializer.parse(GsonComponentSerializer.gson().serialize(component)));
+        } else {
+            sender.sendMessage(LegacyComponentSerializer.legacySection().serialize(component));
+        }
+    }
+
     public static class Sender {
 
         private List<String> message;
@@ -118,14 +139,8 @@ public enum Message {
         }
 
         public Sender send(CommandSender p) {
-            var adventureSender = adventure.sender(p);
-
-            for (var msg : message) {
-                adventureSender.sendMessage(MiniMessage.miniMessage().deserialize(msg));
-            }
-
-            //for (var msg : message)
-            //p.sendMessage(MiniMessage.miniMessage().deserialize(msg));
+            for (var msg : message)
+                sendComponent(p, MiniMessage.miniMessage().deserialize(msg));
             return this;
         }
 

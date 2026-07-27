@@ -1,6 +1,7 @@
 # NMinimapIrisBlocker
 Translation-resolve-method mods detector. Designed to use with [NMinimap](https://github.com/NezuShin/NMinimap) but can also work separately.
 
+![](images/iris_blocker_showcase.png)
 
 ### Features
 
@@ -12,6 +13,7 @@ Translation-resolve-method mods detector. Designed to use with [NMinimap](https:
 ### Supported server platforms
 - [Papermc](https://papermc.io/software/paper/)
 - [Folia](https://papermc.io/software/folia/)
+- [Spigot](https://www.spigotmc.org/)
 
 ### Dependencies
 
@@ -61,3 +63,13 @@ public void handleJoinCheck(AsyncPlayerCheckDoneEvent e) {
     player.openInventory(yourInventory);//etc
 }
 ```
+
+###  Looking for affordable and powerful Server hosting?
+![](https://dash.galeniusnodes.com/templates/lagom2/assets/img/logo/logo_big_inverse.1453033100.png)
+Make sure to check out [GaleniusNodes](https://dash.galeniusnodes.com/index.php?ref=nmap)! Starting at 3€/month.\
+[With my link you can get 20% off Your first month](https://dash.galeniusnodes.com/index.php?ref=nmap)
+
+### Help and support
+
+If you have questions, want ask for a feature or report a bug - feel free to [open issue](https://github.com/NezuShin/NMinimap/issues),\
+Also you can ask a question in the [discord server](https://discord.gg/rZ7gfCTr3Y).

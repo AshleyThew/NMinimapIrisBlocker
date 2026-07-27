@@ -1,6 +1,5 @@
 package su.nezushin.nminimapirisblocker.checker;
 
-import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import su.nezushin.nminimapirisblocker.NMinimapIrisBlocker;
@@ -133,6 +132,6 @@ public class SignChecker {
         String s = remainingChecks.remove(0);
         currentTranslations.add(s);
 
-        packetHandler.openAnvil(p, Component.translatable(s));
+        packetHandler.openAnvil(p, s);
     }
 }

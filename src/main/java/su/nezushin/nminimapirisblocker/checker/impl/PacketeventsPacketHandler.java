@@ -6,13 +6,11 @@ import com.github.retrooper.packetevents.event.PacketListenerCommon;
 import com.github.retrooper.packetevents.event.PacketListenerPriority;
 import com.github.retrooper.packetevents.event.PacketReceiveEvent;
 import com.github.retrooper.packetevents.manager.player.PlayerManager;
-import com.github.retrooper.packetevents.protocol.component.ComponentTypes;
 import com.github.retrooper.packetevents.protocol.item.ItemStack;
 import com.github.retrooper.packetevents.protocol.item.type.ItemTypes;
 import com.github.retrooper.packetevents.protocol.packettype.PacketType;
 import com.github.retrooper.packetevents.wrapper.play.client.WrapperPlayClientNameItem;
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerCloseWindow;
-import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerOpenWindow;
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerSetSlot;
 import net.kyori.adventure.text.Component;
 import org.bukkit.entity.Player;
@@ -29,12 +27,12 @@ public class PacketeventsPacketHandler implements PacketHandler {
     private PacketListenerCommon packetListener;
 
     @Override
-    public void openAnvil(Player player, Component translation) {
-        ItemStack item = createProbeItem(translation);
+    public void openAnvil(Player player, String translationKey) {
+        ItemStack item = createProbeItem(translationKey);
         PlayerManager playerManager = PacketEvents.getAPI().getPlayerManager();
 
         playerManager.writePacket(player,
-                new WrapperPlayServerOpenWindow(WINDOW_ID, ANVIL_MENU_TYPE, Component.translatable("container.repair")));
+                PacketEventsAdventure.openWindow(WINDOW_ID, ANVIL_MENU_TYPE, Component.translatable("container.repair")));
         playerManager.sendPacket(player,
                 new WrapperPlayServerSetSlot(WINDOW_ID, 1, 0, item));
     }
@@ -44,11 +42,11 @@ public class PacketeventsPacketHandler implements PacketHandler {
         PacketEvents.getAPI().getPlayerManager().sendPacket(player, new WrapperPlayServerCloseWindow(WINDOW_ID));
     }
 
-    private static ItemStack createProbeItem(Component translation) {
-        return ItemStack.builder()
-                .type(ItemTypes.STONE_SWORD)
-                .component(ComponentTypes.CUSTOM_NAME, translation)
-                .build();
+    private static ItemStack createProbeItem(String translationKey) {
+        return PacketEventsAdventure.customName(
+                ItemStack.builder().type(ItemTypes.STONE_SWORD),
+                Component.translatable(translationKey)
+        ).build();
     }
 
     @Override

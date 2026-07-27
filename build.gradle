@@ -18,17 +18,19 @@ repositories {
         url = "https://repo.papermc.io/repository/maven-public/"
     }
     maven { url "https://repo.dmulloy2.net/repository/public/" }
+    maven { url = 'https://jitpack.io' }
 }
 
 dependencies {
     //compileOnly("org.spigotmc:spigot-api:1.21.11-R0.1-SNAPSHOT")
     compileOnly("dev.folia:folia-api:1.21.11-R0.1-SNAPSHOT")
     compileOnly("com.github.retrooper:packetevents-spigot:2.11.2")
-    compileOnly('net.kyori:adventure-platform-bukkit:4.4.0')
     compileOnly('net.kyori:adventure-text-minimessage:4.23.0')
+    compileOnly('net.kyori:adventure-text-serializer-gson:4.23.0')
+    compileOnly('net.kyori:adventure-text-serializer-legacy:4.23.0')
     compileOnly('com.comphenix.protocol:ProtocolLib:5.3.0')
-    compileOnly(files("F:\\minecraft-servers\\v5-minimap-tests\\plugins\\NMinimapTESTS.jar",
-    "F:\\minecraft-servers\\v5-minimap-tests\\plugins\\AnvilORM.jar"))
+    compileOnly("com.github.NezuShin:AnvilORM:V1.0.2")
+    compileOnly(files("F:\\minecraft-servers\\nminimap-tests\\spigot-1.21.11\\plugins\\NMinimapSPIGOT-1.21.11.jar"))
 }
 
 tasks {
