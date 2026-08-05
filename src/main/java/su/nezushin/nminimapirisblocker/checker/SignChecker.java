@@ -36,12 +36,12 @@ public class SignChecker {
 
         if (protocolLibInstalled && packetEventsInstalled) {
             packetHandler = preferPacketEvents
-                    ? new PacketeventsPacketHandler()
+                    ? PacketeventsPacketHandler.create()
                     : new ProtocolLibPacketHandler();
         } else if (protocolLibInstalled) {
             packetHandler = new ProtocolLibPacketHandler();
         } else if (packetEventsInstalled) {
-            packetHandler = new PacketeventsPacketHandler();
+            packetHandler = PacketeventsPacketHandler.create();
         } else {
             return false;
         }
